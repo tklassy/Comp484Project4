@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>CSUN Campus Quiz</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- read the local key before starting the quiz -->
+    <script src="maps.local.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="page-wrap">
+
+        <header class="masthead card">
+            <h1>CSUN Campus Quiz</h1>
+            <p>Double-click each location on the map. You get one guess per location.</p>
+        </header>
+
+        <main>
+            <section class="map-card card" aria-labelledby="prompt">
+                <!-- keep the question above the map so it never covers a building -->
+                <p id="round">5 locations</p>
+                <h2 id="prompt">Campus map</h2>
+
+                <!-- a copy without a local key can load the map for this visit -->
+                <form id="key-form" hidden>
+                    <label for="key">Google Maps JavaScript API key</label>
+                    <input type="password" id="key" autocomplete="off" required pattern=".*\S.*">
+                    <button type="submit">Load Map</button>
+                </form>
+
+                <!-- the frame animates separately from the satellite image -->
+                <div id="board">
+                    <div id="map" aria-label="Satellite map of CSUN"></div>
+                </div>
+
+                <div class="map-actions">
+                    <p id="message" role="status">Loading Google Maps...</p>
+                    <button id="action" type="button" disabled>Start Quiz</button>
+                </div>
+            </section>
+
+            <!-- stack the two results cards beside the map -->
+            <div class="results-grid">
+                <section class="stats-card card" aria-labelledby="stats-heading">
+                    <h2 id="stats-heading">Current attempt</h2>
+                    <dl>
+                        <dt>Time</dt>
+                        <dd class="timer" id="time">0:00</dd>
+                        <dt>Score</dt>
+                        <dd id="score">0 / 5</dd>
+                    </dl>
+                    <!-- start over begins a new game. reset leaves the clock stopped. -->
+                    <button id="restart" type="button" disabled>Start Over</button>
+                    <button id="reset" type="button" disabled>Reset</button>
+                </section>
+
+                <section class="scores-card card" aria-labelledby="scores-heading">
+                    <h2 id="scores-heading">Scoreboard</h2>
+                    <p>Personal best</p>
+                    <strong id="best">No games yet</strong>
+
+                    <!-- add each building and its result after the guess -->
+                    <ol id="answers" aria-label="Your answers"></ol>
+                </section>
+            </div>
+        </main>
+        <noscript>Enable JavaScript to play the campus quiz.</noscript>
+    </div>
+</body>
+
+</html>
